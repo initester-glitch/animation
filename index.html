@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>GrupMasuk — Grup Telegram Berbayar, Otomatis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --accent:#12b981; --accent-strong:#087a57; --accent-ink:#032117;
+    --accent-soft:#dcf5ea; --deep:#05231b; --deep-2:#072e23; --deep-line:#14503c;
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eceff3;
+    --ink:#131a26; --muted:#525d6e; --line:#d9dfe8;
+    --good:#0f7350; --bad:#a93428;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c0f14; --surface:#12161e; --surface-2:#1a2029; --ink:#edf1f7; --muted:#a7b2c4; --line:#262f3d;
+      --accent-soft:#0c2b20; --accent-strong:#2fce9c; --good:#3ecf9b; --bad:#f08a7d; }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{margin:0; font-family:"Plus Jakarta Sans",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+    line-height:1.55; -webkit-font-smoothing:antialiased}
+  h1,h2,h3{line-height:1.14; margin:0; font-weight:800; letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:4px}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+  section{padding:72px 0}
+  .section-head{margin-bottom:36px; display:grid; gap:12px}
+  @media(min-width:860px){
+    .section-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:end; gap:48px}
+    .section-head p{padding-bottom:4px}
+  }
+  .section-head h2{font-size:clamp(25px,3.6vw,34px); max-width:620px}
+  .section-head p{color:var(--muted); font-size:16px; max-width:520px}
+  .sec-label{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-strong); margin-bottom:14px}
+
+  /* ---------- header ---------- */
+  header{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
+  .header-in{display:flex; align-items:center; gap:10px 14px; padding:10px 0; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em}
+  .brand .mark{width:34px; height:34px; border-radius:8px; background:var(--deep); color:var(--accent);
+    display:grid; place-items:center; flex:none; transition:background .25s,color .25s}
+  .brand .mark svg{width:19px; height:19px}
+  nav.main-nav{display:none; gap:4px; margin-left:14px}
+  nav.main-nav a{text-decoration:none; font-weight:600; font-size:14.5px; color:var(--muted);
+    padding:9px 11px; border-radius:8px}
+  nav.main-nav a:hover{color:var(--ink); background:var(--surface-2)}
+  @media(min-width:1020px){ nav.main-nav{display:flex} }
+  .header-right{margin-left:auto; display:flex; align-items:center; gap:12px}
+  .header-cta{display:none}
+  @media(min-width:860px){ .header-cta{display:inline-flex} }
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px;
+    font-weight:700; font-size:15.5px; padding:13px 22px; min-height:50px; text-decoration:none;
+    border:1px solid transparent; transition:filter .15s,border-color .15s}
+  .btn-accent{background:var(--accent); color:var(--accent-ink)}
+  .btn-accent:hover{filter:brightness(1.07)}
+  .btn-ghost{background:transparent; color:inherit; border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn-on-deep{background:transparent; color:#fff; border-color:var(--deep-line)}
+  .btn-on-deep:hover{border-color:#8fa3c4}
+
+  /* ---------- hero ---------- */
+  .hero{background-color:var(--deep); color:#f2f5fa; transition:background-color .3s}
+  .hero{
+    background-image:repeating-linear-gradient(115deg, rgba(18,185,129,.07) 0 2px, transparent 2px 26px)}
+  .hero .wrap{display:grid; gap:44px; padding-top:52px; padding-bottom:60px}
+  @media(min-width:960px){ .hero .wrap{grid-template-columns:1.02fr .98fr; align-items:center; padding-top:76px; padding-bottom:84px} }
+  .hero-eyebrow{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#c3cede}
+  .hero-eyebrow .tick{width:22px; height:3px; background:var(--accent); border-radius:2px; flex:none}
+  .hero h1{font-size:clamp(33px,5.6vw,52px); margin:18px 0; max-width:600px}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .sub{font-size:17px; color:#bcc8da; max-width:530px; line-height:1.65}
+  .hero .sub strong{color:#fff; font-weight:700}
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 16px}
+  .hero-terms{font-size:13.5px; color:#93a3bd; line-height:1.6; max-width:500px}
+  .hero-terms strong{color:#d7e0ee}
+  .hero-note{display:flex; gap:10px; align-items:flex-start; color:#aebbd2; font-size:14.5px;
+    max-width:510px; line-height:1.6; margin-top:22px; padding-top:20px; border-top:1px solid var(--deep-line)}
+  .hero-note svg{flex:none; margin-top:2px; color:var(--accent)}
+  .hero-note strong{color:#fff}
+
+  /* ---------- demo chat ---------- */
+  .demo{background:var(--surface); color:var(--ink); border-radius:14px; padding:18px; border:1px solid var(--line)}
+  .demo-head{display:flex; align-items:center; gap:11px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+  .demo-avatar{width:38px; height:38px; border-radius:50%; background:var(--deep); color:var(--accent);
+    display:grid; place-items:center; flex:none}
+  .demo-avatar svg{width:20px; height:20px}
+  .demo-head .who{font-weight:700; font-size:15.5px}
+  .demo-head .status{font-size:12.5px; color:var(--good); font-weight:600}
+  .demo-head .play{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--ink);
+    border-radius:8px; font-weight:700; font-size:13.5px; padding:9px 14px; min-height:40px}
+  .demo-head .play:hover{border-color:var(--muted)}
+  .chat{display:flex; flex-direction:column; gap:10px; padding:16px 2px 6px; min-height:372px}
+  .bubble{max-width:88%; padding:11px 14px; border-radius:12px; font-size:14.5px; opacity:0;
+    transform:translateY(6px); transition:opacity .3s, transform .3s; display:none; line-height:1.55}
+  .bubble.show{display:block; opacity:1; transform:none}
+  .bubble.member{align-self:flex-end; background:var(--accent-soft); border-bottom-right-radius:4px}
+  .bubble.bot{align-self:flex-start; background:var(--surface-2); border-bottom-left-radius:4px}
+  .bubble .tag{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono);
+    font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
+  .bubble .invite{display:inline-block; margin-top:8px; font-family:var(--mono); font-weight:600;
+    color:var(--accent-strong); background:var(--surface); border:1px dashed var(--accent);
+    border-radius:8px; padding:7px 12px; font-size:13.5px}
+  .qr{display:flex; align-items:center; gap:14px; margin-top:10px; background:var(--surface);
+    border:1px solid var(--line); border-radius:10px; padding:12px}
+  .qr svg{width:70px; height:70px; flex:none; color:var(--ink)}
+  .qr .qr-amt{font-weight:800; font-size:18px; letter-spacing:-.01em}
+  .qr .qr-sub{font-size:12.5px; color:var(--muted)}
+  .paid-badge{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; color:var(--good)}
+  .stages{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px}
+  .stages button{flex:1 1 auto; border:1px solid var(--line); background:transparent; color:var(--muted);
+    border-radius:8px; font-size:12.5px; font-weight:600; padding:9px 8px; min-height:40px; white-space:nowrap}
+  .stages button:hover{color:var(--ink)}
+  .stages button[aria-pressed="true"]{background:var(--deep); color:#fff; border-color:var(--deep)}
+  .demo-caption{font-size:12.5px; color:var(--muted); margin-top:12px}
+
+  /* ---------- story strip ---------- */
+  .story{border-bottom:1px solid var(--line); background:var(--surface)}
+  .story .wrap{display:grid; gap:8px 40px; padding-top:34px; padding-bottom:34px}
+  @media(min-width:860px){ .story .wrap{grid-template-columns:auto 1fr; align-items:center} }
+  .story .clock{font-family:var(--mono); font-size:34px; font-weight:600; letter-spacing:-.02em; color:var(--accent-strong)}
+  .story p{font-size:16.5px; line-height:1.65; max-width:760px}
+  .story p strong{font-weight:800}
+  .story .then{color:var(--muted); font-size:15px; margin-top:6px}
+
+  /* ---------- comparison ledger ---------- */
+  .ledger{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
+  .ledger-row{display:grid}
+  .ledger-row + .ledger-row{border-top:1px solid var(--line)}
+  @media(min-width:860px){ .ledger-row{grid-template-columns:170px 1fr 1fr} }
+  .ledger-row .aspect{padding:20px 22px 0; font-weight:800; font-size:14.5px}
+  @media(min-width:860px){ .ledger-row .aspect{padding:22px; border-right:1px solid var(--line)} }
+  .ledger-row .cell{padding:10px 22px 20px; font-size:15px; color:var(--muted); line-height:1.6}
+  @media(min-width:860px){ .ledger-row .cell{padding:22px} }
+  .ledger-row .cell strong{color:var(--ink)}
+  .ledger-row .cell.auto{background:var(--deep); color:#aebbd2; transition:background .3s}
+  .ledger-row .cell.auto strong{color:#fff}
+  .cell .cell-label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.04em;
+    text-transform:uppercase; margin-bottom:6px; color:var(--bad)}
+  .cell.auto .cell-label{color:var(--accent)}
+  @media(min-width:860px){
+    .ledger-head .cell{padding-top:16px; padding-bottom:16px; font-weight:800; font-size:15px; color:var(--ink)}
+    .ledger-head .cell.auto{color:#fff}
+    .cell .cell-label{display:none}
+  }
+  .ledger-head{display:none}
+  @media(min-width:860px){ .ledger-head{display:grid} }
+
+  /* ---------- steps ---------- */
+  .steps{display:grid; border-top:1px solid var(--line)}
+  @media(min-width:860px){ .steps{grid-template-columns:repeat(4,1fr)} }
+  .step{padding:24px 24px 24px 0; border-bottom:1px solid var(--line)}
+  @media(min-width:860px){
+    .step{border-bottom:0; padding:26px 26px 6px 0}
+    .step + .step{padding-left:26px; border-left:1px solid var(--line)}
+  }
+  .step .num{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent-strong); margin-bottom:14px}
+  .step h3{font-size:16.5px; margin-bottom:7px}
+  .step p{font-size:14.5px; color:var(--muted); line-height:1.65}
+
+  /* ---------- money flow ---------- */
+  .money{background:var(--deep); color:#eef2f9; transition:background .3s}
+  .money .section-head p{color:#aebbd2}
+  .money .sec-label{color:var(--accent)}
+  .flow{display:grid; gap:14px; align-items:stretch}
+  @media(min-width:860px){ .flow{grid-template-columns:1fr auto 1fr auto 1fr; align-items:center} }
+  .flow .node{border:1px solid var(--deep-line); border-radius:12px; padding:24px}
+  .flow .node .ic{color:var(--accent); margin-bottom:14px}
+  .flow .node h3{font-size:16.5px; margin-bottom:6px; color:#fff}
+  .flow .node p{font-size:14px; color:#aebbd2; line-height:1.6}
+  .flow .arrow{justify-self:center; color:#54678a; transform:rotate(90deg)}
+  @media(min-width:860px){ .flow .arrow{transform:none} }
+  .money-points{display:grid; gap:22px; margin-top:36px; padding-top:28px; border-top:1px solid var(--deep-line)}
+  @media(min-width:860px){ .money-points{grid-template-columns:repeat(3,1fr)} }
+  .money-points div{font-size:14.5px; color:#aebbd2; line-height:1.65}
+  .money-points strong{color:#fff; display:block; margin-bottom:5px; font-size:15px}
+
+  /* ---------- features ---------- */
+  .features{display:grid; border-top:1px solid var(--line)}
+  @media(min-width:860px){ .features{grid-template-columns:1fr 1fr; column-gap:56px} }
+  .feature{display:flex; gap:16px; padding:24px 0; border-bottom:1px solid var(--line)}
+  @media(min-width:860px){ .features .wide{grid-column:span 2} .features .wide p{max-width:760px} }
+  .feature .ic{flex:none; color:var(--accent-strong); margin-top:2px}
+  .feature h3{font-size:16.5px; margin-bottom:6px}
+  .feature p{font-size:14.5px; color:var(--muted); line-height:1.65}
+
+  /* ---------- pricing ---------- */
+  .price-grid{display:grid; gap:16px; align-items:stretch}
+  @media(min-width:860px){ .price-grid{grid-template-columns:1fr 1fr} }
+  .price{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:30px;
+    display:flex; flex-direction:column}
+  .price.featured{background:var(--deep); border-color:var(--deep); color:#e8edf6; transition:background .3s}
+  .price .plan{font-weight:700; font-size:14px; color:var(--muted)}
+  .price.featured .plan{color:#aebbd2}
+  .price .plan .for{display:block; font-weight:600; font-size:13.5px; margin-top:3px}
+  .price .amount{font-size:44px; font-weight:800; letter-spacing:-.03em; margin:14px 0 2px}
+  .price .amount small{font-size:15px; font-weight:600; color:var(--muted); letter-spacing:0}
+  .price.featured .amount{color:#fff}
+  .price.featured .amount small{color:#aebbd2}
+  .price .fee{font-weight:700; color:var(--accent-strong); margin-bottom:22px; font-size:15px}
+  .price.featured .fee{color:var(--accent)}
+  .price ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px}
+  .price li{display:flex; gap:10px; font-size:15px; color:var(--muted)}
+  .price.featured li{color:#c3cede}
+  .price li svg{flex:none; margin-top:3px; color:var(--good)}
+  .price.featured li svg{color:var(--accent)}
+  .price-note{margin-top:18px; font-size:14px; color:var(--muted); line-height:1.65; max-width:780px}
+  .price-note strong{color:var(--ink)}
+
+  .calc{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:30px}
+  .calc h3{font-size:20px; margin-bottom:6px}
+  .calc .calc-sub{color:var(--muted); font-size:14.5px; margin-bottom:26px}
+  .calc-grid{display:grid; gap:30px}
+  @media(min-width:860px){ .calc-grid{grid-template-columns:1fr 1fr} }
+  .slider-row{margin-bottom:24px}
+  .slider-row label{display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+    font-weight:600; font-size:14.5px; margin-bottom:8px}
+  .slider-row label output{font-family:var(--mono); font-weight:600; font-size:15px; color:var(--accent-strong)}
+  input[type="range"]{width:100%; height:36px; accent-color:var(--accent-strong); margin:0}
+  .calc-out{display:flex; flex-direction:column}
+  .calc-line{display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:15px 2px; font-size:15px; border-bottom:1px solid var(--line)}
+  .calc-line:first-child{padding-top:2px}
+  .calc-line .val{font-family:var(--mono); font-weight:600; font-size:17px; white-space:nowrap}
+  .calc-line.cheaper .val{color:var(--good)}
+  .calc-line .save{display:block; font-size:12.5px; font-weight:700; color:var(--good); margin-top:2px}
+  .calc-line .detail{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .calc-verdict{font-size:14.5px; color:var(--muted); line-height:1.65}
+  .calc-verdict strong{color:var(--ink)}
+
+  /* ---------- exit / trust ---------- */
+  .exit{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .exit-grid{display:grid; gap:28px}
+  @media(min-width:860px){ .exit-grid{grid-template-columns:repeat(3,1fr)} }
+  .exit-item h3{font-size:16.5px; margin-bottom:7px}
+  .exit-item p{font-size:14.5px; color:var(--muted); line-height:1.65}
+  .exit-item .ic{color:var(--accent-strong); margin-bottom:13px}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:800px; border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{font-weight:700; font-size:16px; padding:19px 0; cursor:pointer; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:40px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{flex:none; color:var(--accent-strong); transition:transform .2s}
+  details[open] summary .chev{transform:rotate(180deg)}
+  details .answer{padding:0 0 22px; color:var(--muted); font-size:15px; line-height:1.7; max-width:700px}
+  details .answer strong{color:var(--ink)}
+
+  /* ---------- daftar ---------- */
+  .daftar-grid{display:grid; gap:36px}
+  @media(min-width:960px){ .daftar-grid{grid-template-columns:1fr 1fr} }
+  .timeline{margin-top:30px; border-top:1px solid var(--line)}
+  .timeline div{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:18px 0; border-bottom:1px solid var(--line)}
+  .timeline .t-num{font-family:var(--mono); font-weight:600; font-size:13px; color:var(--accent-strong); padding-top:2px}
+  .timeline p{color:var(--muted); font-size:14.5px; line-height:1.6}
+  .timeline strong{color:var(--ink); display:block; font-size:15.5px; margin-bottom:2px}
+  form.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px}
+  form.card h3{font-size:20px; margin-bottom:4px}
+  form .form-sub{color:var(--muted); font-size:14px; margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-weight:600; font-size:14px; margin-bottom:8px}
+  .field-row{display:grid; gap:16px}
+  @media(min-width:560px){ .field-row{grid-template-columns:1fr 1fr} }
+  .field input[type="text"], .field select, .field textarea{width:100%; font:inherit; font-size:15px;
+    color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px;
+    padding:12px 14px; min-height:48px}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+  .field textarea{min-height:150px; resize:vertical; font-size:14px; line-height:1.6}
+  .radio-row{display:flex; flex-wrap:wrap; gap:8px}
+  .radio-row label{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line);
+    border-radius:9px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer; min-height:44px; margin:0}
+  .radio-row input{accent-color:var(--accent-strong); width:17px; height:17px; margin:0}
+  .radio-row label:has(input:checked){border-color:var(--accent-strong); background:var(--accent-soft)}
+  .form-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+  .form-actions .btn{flex:1 1 160px}
+  .copy-status{font-size:13.5px; color:var(--good); font-weight:700; min-height:20px; margin-top:10px}
+  .form-hint{font-size:13px; color:var(--muted); line-height:1.6}
+
+
+  footer{border-top:1px solid var(--line); padding:32px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:860px){ footer{padding-bottom:calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))} }
+  .footer-in{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+    color:var(--muted); font-size:14px}
+  .footer-in a{font-weight:700; padding:8px 4px; color:var(--ink)}
+
+  /* ---------- mobile sticky CTA ---------- */
+  .mobile-cta{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; gap:10px;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--surface); border-top:1px solid var(--line)}
+  .mobile-cta .btn{flex:1; min-height:50px}
+  .mobile-cta .btn-ghost{flex:0 0 auto}
+  @media(min-width:860px){ .mobile-cta{display:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h11M10.5 7.5 15 12l-4.5 4.5"/></svg>
+      </span>
+      <span>GrupMasuk</span>
+    </div>
+    <nav class="main-nav" aria-label="Bagian halaman">
+      <a href="#cara">Cara kerja</a>
+      <a href="#uang">Alur uang</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">Tanya jawab</a>
+    </nav>
+    <div class="header-right">
+      <a class="btn btn-accent header-cta" href="#daftar" style="min-height:44px;padding:10px 20px">Dipasangkan gratis</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="atas">
+  <div class="wrap">
+    <div>
+      <p class="hero-eyebrow"><span class="tick"></span>Buat kreator yang jualan akses grup Telegram</p>
+      <h1>Member bayar, <span class="hl">langsung disambut masuk.</span></h1>
+      <p class="sub">Tidak ada lagi calon member yang menunggu berjam-jam di pintu cuma karena kamu lagi sibuk atau tidur. Dia bayar lewat QRIS atau e-wallet, bot menyambutnya dengan <strong>link masuk khusus buat dia</strong>, dan mengingatkan dengan sopan saat masa aksesnya mau habis. Kamu bisa fokus berkarya.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#daftar">Mau dipasangkan gratis</a>
+        <a class="btn btn-on-deep" href="#harga">Lihat harga dulu</a>
+      </div>
+      <p class="hero-terms"><strong>Gratis dipasang dan didampingi</strong> untuk gelombang pertama. Tanpa kontrak, tanpa kartu kredit — langganan baru jalan setelah sistemnya berfungsi dan member kamu benar-benar bayar lewat situ.</p>
+      <p class="hero-note">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4.5"/></svg>
+        <span>Uang member masuk <strong>langsung ke akun payment gateway atas nama kamu</strong>. Kami tidak menampung dana kamu, sepeser pun.</span>
+      </p>
+    </div>
+
+    <div class="demo" aria-label="Contoh percakapan member dengan bot">
+      <div class="demo-head">
+        <span class="demo-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h11M10.5 7.5 15 12l-4.5 4.5"/></svg>
+        </span>
+        <div>
+          <div class="who"><span>GrupMasuk</span> Bot</div>
+          <div class="status">online — membalas kapan pun member datang</div>
+        </div>
+        <button type="button" class="play" id="demo-play">Putar alur</button>
+      </div>
+      <div class="chat" id="chat">
+        <div class="bubble member" data-stage="1"><span class="tag"><span>Rina, calon member</span><span>23.47</span></span>Halo kak, mau gabung grup premiumnya</div>
+        <div class="bubble bot" data-stage="2"><span class="tag"><span>Bot</span><span>23.47</span></span>Halo Rina, selamat datang! Akses 30 hari Rp100.000. Scan QRIS ini ya, berlaku 15 menit — dari m-banking atau e-wallet apa pun bisa.
+          <div class="qr">
+            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M6 6h26v26H6zM12 12v14h14V12zM68 6h26v26H68zM74 12v14h14V12zM6 68h26v26H6zM12 74v14h14V74zM42 6h8v8h-8zM56 14h8v8h-8zM42 22h8v8h-8zM6 42h8v8H6zM22 42h8v8h-8zM42 42h16v16H42zM68 42h8v8h-8zM84 50h10v8H84zM42 68h8v8h-8zM58 76h8v8h-8zM74 68h8v8h-8zM86 82h8v12h-8zM42 86h8v8h-8z"/></svg>
+            <div><div class="qr-amt">QRIS · Rp100.000</div><div class="qr-sub">Atas nama akun gateway kamu</div></div>
+          </div>
+        </div>
+        <div class="bubble bot" data-stage="3"><span class="paid-badge">✓ Pembayaran diterima, terima kasih Rina!</span><br>Ini link masuk grupnya, khusus buat kamu dan sekali pakai. Sampai ketemu di dalam ya:<br><span class="invite">t.me/+x7Kp…9Qa</span></div>
+        <div class="bubble bot" data-stage="4"><span class="tag"><span>27 hari kemudian</span></span>Halo Rina, akses grup kamu masih 3 hari lagi. Kalau mau lanjut, perpanjang dari tombol di bawah ya — biar nggak keputus di tengah jalan.</div>
+        <div class="bubble bot" data-stage="5"><span class="tag"><span>Masa akses berakhir</span></span>Akses kamu sudah berakhir, jadi kami pamitkan dulu dari grup ya. Terima kasih sudah jadi bagian dari grup ini. Kapan pun mau gabung lagi, tinggal bayar ulang dan link baru langsung kami kirim.</div>
+      </div>
+      <div class="stages" role="group" aria-label="Tahapan contoh percakapan">
+        <button type="button" data-goto="1" aria-pressed="false">1 · Menyapa</button>
+        <button type="button" data-goto="2" aria-pressed="false">2 · Bayar</button>
+        <button type="button" data-goto="3" aria-pressed="false">3 · Masuk</button>
+        <button type="button" data-goto="4" aria-pressed="false">4 · Diingatkan</button>
+        <button type="button" data-goto="5" aria-pressed="false">5 · Berakhir</button>
+      </div>
+      <p class="demo-caption">Contoh percakapan dari sisi member. Kamu tidak perlu online di tahap mana pun.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CERITA ================= -->
+<div class="story">
+  <div class="wrap">
+    <div class="clock">23.47</div>
+    <div>
+      <p>Rina baru sempat pegang HP malam-malam, dan dia mau gabung grup kamu <strong>sekarang juga</strong> — bukan besok pagi setelah kamu bangun, cek mutasi, lalu kirim link.</p>
+      <p class="then">Dengan cara manual, dia menunggu, semangatnya keburu dingin. Dengan bot ini, dia bayar, disambut, dan masuk dalam hitungan detik. Kamu bangun pagi dengan member baru dan saldo yang bertambah.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MASALAH ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Kenapa ini ada</p>
+        <h2>Jualan akses grup itu capeknya bukan di kontennya. Di adminnya.</h2>
+      </div>
+      <p>Konten dan komunitasnya sudah kamu bangun susah payah. Yang menggerogoti waktu justru pekerjaan kecil yang berulang: cek transfer, kirim link, ingat tanggal expired, nagih perpanjangan. Itu semua yang kami ambil alih.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row ledger-head" aria-hidden="true">
+        <div class="aspect"></div>
+        <div class="cell">Cara manual sekarang</div>
+        <div class="cell auto">Pakai <span>GrupMasuk</span></div>
+      </div>
+      <div class="ledger-row">
+        <div class="aspect">Member baru bayar</div>
+        <div class="cell"><span class="cell-label">Manual</span>Dia kirim bukti transfer, kamu <strong>cek mutasi satu-satu</strong> dulu sebelum berani kasih link. Kalau kamu lagi sibuk, dia menunggu.</div>
+        <div class="cell auto"><span class="cell-label">Otomatis</span>Pembayaran terverifikasi sendiri, <strong>akses langsung terbuka</strong> — termasuk jam 2 pagi saat kamu tidur.</div>
+      </div>
+      <div class="ledger-row">
+        <div class="aspect">Link masuk grup</div>
+        <div class="cell"><span class="cell-label">Manual</span>Satu link dipakai ramai-ramai, lalu <strong>bocor ke mana-mana</strong>. Yang nggak bayar ikut masuk, yang bayar merasa nggak adil.</div>
+        <div class="cell auto"><span class="cell-label">Otomatis</span>Setiap member dapat <strong>link khusus sekali pakai</strong>. Diteruskan ke orang lain pun tidak bisa dipakai dua kali.</div>
+      </div>
+      <div class="ledger-row">
+        <div class="aspect">Masa akses habis</div>
+        <div class="cell"><span class="cell-label">Manual</span>Member yang sudah expired <strong>masih di dalam berbulan-bulan</strong> karena kamu lupa, atau nggak enak mengeluarkannya.</div>
+        <div class="cell auto"><span class="cell-label">Otomatis</span>Bot mengingatkan dulu dengan sopan. Kalau belum perpanjang, <strong>aksesnya berakhir otomatis</strong> — tanpa drama, tanpa kamu yang jadi pihak jahat.</div>
+      </div>
+      <div class="ledger-row">
+        <div class="aspect">Perpanjangan</div>
+        <div class="cell"><span class="cell-label">Manual</span>Kamu <strong>nagih lewat chat satu-satu</strong>, sering lupa, sering sungkan. Member pun lupa, lalu hilang.</div>
+        <div class="cell auto"><span class="cell-label">Otomatis</span>Reminder datang sebelum expired, lengkap dengan tombol bayar. Member tinggal klik, <strong>aksesnya nyambung lagi</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARA KERJA ================= -->
+<section id="cara" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Cara kerja</p>
+        <h2>Empat langkah, dan kamu cuma terlibat di langkah pertama</h2>
+      </div>
+      <p>Grup dan kontennya tetap sepenuhnya punyamu. Bot kami yang menyambut member di pintu, menerima pembayaran, dan mengingatkan saat masa aksesnya mau habis.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Kita pasang bareng</h3><p>Bot dijadikan admin di grup Telegram kamu. Kami bantu atur harga, durasi akses, dan kata sambutannya — kamu tinggal setuju.</p></div>
+      <div class="step"><div class="num">02</div><h3>Member bayar QRIS</h3><p>Calon member chat bot, disambut, lalu dapat tagihan QRIS/e-wallet yang bisa dibayar dari aplikasi apa pun.</p></div>
+      <div class="step"><div class="num">03</div><h3>Pintu terbuka sendiri</h3><p>Pembayaran masuk, bot kirim link masuk sekali pakai. Member langsung di dalam, tanpa menunggu kamu online.</p></div>
+      <div class="step"><div class="num">04</div><h3>Diingatkan, lalu berakhir rapi</h3><p>Sebelum expired bot mengingatkan buat perpanjang. Belum perpanjang? Akses berakhir otomatis, dan pintu selalu terbuka kalau dia mau kembali.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUR UANG ================= -->
+<section class="money" id="uang">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Alur uang</p>
+        <h2>Uangnya masuk ke kamu. Bukan mampir ke kami.</h2>
+      </div>
+      <p>Pembayaran member masuk langsung ke akun payment gateway atas nama kamu sendiri — kreator perorangan bisa daftar pakai KTP dan NPWP. Sistem kami hanya menerima kabar “pembayaran berhasil”, lalu membukakan pintu grup. Belum punya akun gateway? Kami pandu pendaftarannya saat pemasangan, sampai beres.</p>
+    </div>
+    <div class="flow">
+      <div class="node">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></div>
+        <h3>Member bayar</h3><p>Scan QRIS / e-wallet dari aplikasi favoritnya, kapan pun dia siap</p>
+      </div>
+      <svg class="arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/></svg>
+      <div class="node">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M2 21h20"/></svg></div>
+        <h3>Akun gateway kamu</h3><p>Dana masuk atas nama kamu, bisa dicairkan ke rekening kamu sendiri</p>
+      </div>
+      <svg class="arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/></svg>
+      <div class="node">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.7-1.6M12 15.5v1.6"/></svg></div>
+        <h3>Bot membukakan pintu</h3><p>Kabar pembayaran memicu link masuk sekali pakai, khusus buat member itu</p>
+      </div>
+    </div>
+    <div class="money-points">
+      <div><strong>Tidak ada dana yang ditahan</strong>Kami tidak pernah memegang uang member kamu, jadi tidak ada cerita saldo nyangkut di pihak ketiga.</div>
+      <div><strong>Semua tercatat atas namamu</strong>Riwayat transaksi ada di dashboard gateway milik kamu, bisa kamu periksa kapan pun.</div>
+      <div><strong>Biaya kami jelas di depan</strong>Ditagih terpisah tiap bulan sesuai skema yang kamu pilih. Tidak ada potongan siluman dari transaksi member.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FITUR ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Yang kamu dapat</p>
+        <h2>Dibangun buat kreator Indonesia, bukan adaptasi alat luar</h2>
+      </div>
+      <p>Buat kelas bahasa, mentoring bisnis, komunitas hobi, persiapan ujian, grup sinyal — siapa pun yang menjual akses grup dan ingin membernya merasa diterima, bukan diinterogasi.</p>
+    </div>
+    <div class="features">
+      <div class="feature wide">
+        <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 17v4h-4"/></svg></div>
+        <div><h3>Pembayaran QRIS &amp; e-wallet, terverifikasi otomatis</h3><p>Member bayar dari DANA, OVO, GoPay, m-banking — apa pun yang bisa scan QRIS. Tidak ada lagi “kak, ini bukti transfernya” yang harus kamu cocokkan dengan mutasi. Begitu pembayaran masuk, member disambut dan pintu terbuka dalam hitungan detik.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <div><h3>Link masuk sekali pakai</h3><p>Tiap pembayaran menghasilkan link unik yang tidak bisa dipakai ulang. Link yang diteruskan tidak lagi berarti grup yang bocor — dan member yang jujur merasa dihargai.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <div><h3>Masa akses yang berakhir rapi</h3><p>Durasi kamu yang tentukan — 7 hari, 30 hari, sampai seumur hidup. Yang masa aksesnya habis dan belum perpanjang, aksesnya berakhir sendiri, dengan pesan pamit yang sopan.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
+        <div><h3>Pengingat perpanjangan yang manusiawi</h3><p>Bot mengingatkan sebelum akses habis, lengkap dengan tombol bayar ulang. Member merasa diperhatikan, kamu tidak perlu menagih.</p></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3.1-5 6-5s5.2 1.8 6 5M16.5 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.6.7 2.7 2.2 3.2 4.6"/></svg></div>
+        <div><h3>Daftar member &amp; masa aksesnya</h3><p>Lihat siapa saja yang aktif, kapan masa aksesnya habis, dan siapa yang baru bergabung — tanpa spreadsheet buatan sendiri yang makin lama makin berantakan.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HARGA ================= -->
+<section id="harga" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Harga</p>
+        <h2>Harga yang masuk akal buat kreator yang lagi tumbuh</h2>
+      </div>
+      <p>Dua skema untuk gelombang pertama, dua-duanya termasuk pemasangan dan pendampingan gratis. Belum yakin yang mana? Kalkulator di bawah yang memutuskan, bukan kami.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price featured">
+        <div class="plan">Skema fleksibel<span class="for">Buat yang member berbayarnya masih di bawah ±13 orang/bulan*</span></div>
+        <div class="amount">Rp99rb<small>/bulan</small></div>
+        <div class="fee">+ fee 4% dari transaksi, ditagih terpisah</div>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Semua fitur otomatisasi, tanpa dikurangi</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Biaya tetap paling ringan buat mulai</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Bisa pindah ke skema flat kapan pun grupmu ramai</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="plan">Skema flat<span class="for">Buat yang transaksinya sudah ramai dan stabil</span></div>
+        <div class="amount">Rp149rb<small>/bulan</small></div>
+        <div class="fee">tanpa fee transaksi dari kami</div>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Semua fitur otomatisasi, tanpa dikurangi</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Biaya bulanan pasti, gampang masuk hitungan</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Makin ramai membermu, makin terasa hematnya</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note">*Pada harga akses Rp100.000/member. <strong>Catatan jujur:</strong> di luar biaya di atas, payment gateway memotong fee QRIS standarnya sendiri (sekitar 0,7%) langsung dari transaksi kamu. Itu potongan gateway, bukan potongan kami — dan berlaku sama di platform mana pun. Kalkulator di bawah sudah memasukkannya, supaya angkanya yang kamu terima bersih, bukan angka brosur.</p>
+
+    <div class="calc">
+      <h3>Hitung yang paling hemat buat grup kamu</h3>
+      <p class="calc-sub">Geser sesuai harga akses dan jumlah member yang membayar tiap bulan.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="slider-row">
+            <label for="calc-price">Harga akses per member <output id="calc-price-out">Rp100.000</output></label>
+            <input type="range" id="calc-price" min="25000" max="500000" step="5000" value="100000" />
+          </div>
+          <div class="slider-row">
+            <label for="calc-members">Member membayar per bulan <output id="calc-members-out">10 orang</output></label>
+            <input type="range" id="calc-members" min="5" max="500" step="5" value="10" />
+          </div>
+          <p class="calc-verdict" id="calc-verdict" aria-live="polite"></p>
+        </div>
+        <div class="calc-out">
+          <div class="calc-line"><span>Omzet akses per bulan</span><span class="val" id="calc-omzet">Rp1.000.000</span></div>
+          <div class="calc-line" id="line-flex"><span>Skema fleksibel<span class="detail" id="detail-flex"></span><span class="save" id="save-flex"></span></span><span class="val" id="calc-flex">—</span></div>
+          <div class="calc-line" id="line-flat"><span>Skema flat<span class="detail" id="detail-flat"></span><span class="save" id="save-flat"></span></span><span class="val" id="calc-flat">—</span></div>
+          <div class="calc-line"><span>Kamu terima bersih (skema termurah)<span class="detail">setelah biaya kami + fee gateway ±0,7%</span></span><span class="val" id="calc-net">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KALAU TIDAK COCOK ================= -->
+<section class="exit">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Kalau tidak cocok</p>
+        <h2>Grup tetap grupmu. Selalu.</h2>
+      </div>
+      <p>Kami tahu rasanya menitipkan komunitas yang dibangun bertahun-tahun ke alat baru. Jadi pintunya kami buat dua arah: gampang masuk, gampang juga keluar.</p>
+    </div>
+    <div class="exit-grid">
+      <div class="exit-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></div>
+        <h3>Berhenti kapan pun</h3>
+        <p>Tidak ada kontrak jangka panjang. Kalau suatu hari kamu mau berhenti, bot tinggal dilepas dari grup dan langganan tidak diperpanjang. Selesai, tanpa surat-suratan.</p>
+      </div>
+      <div class="exit-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3.1-5 6-5s5.2 1.8 6 5M16.5 5.2a3.5 3.5 0 0 1 0 5.9M18.6 15.4c1.6.7 2.7 2.2 3.2 4.6"/></svg></div>
+        <h3>Member dan konten milikmu</h3>
+        <p>Member tetap di grup kamu, konten tetap punyamu. Kami tidak mengambil alih grup, tidak mengontak member kamu untuk keperluan lain.</p>
+      </div>
+      <div class="exit-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
+        <h3>Uang tidak pernah singgah di kami</h3>
+        <p>Karena dana masuk ke gateway atas namamu, berhenti memakai layanan ini tidak pernah berarti mengejar-ngejar saldo yang tertahan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label">Tanya jawab</p>
+        <h2>Yang biasanya ditanyakan sebelum pasang</h2>
+      </div>
+      <p>Belum terjawab di sini? Tanya langsung lewat Telegram di bawah — yang membalas manusia, bukan bot.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Uang member lewat rekening siapa?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Langsung ke <strong>akun payment gateway atas nama kamu</strong>, lalu bisa kamu cairkan ke rekening kamu sendiri. Kami tidak menampung, menahan, atau meneruskan dana member. Sistem kami hanya menerima kabar pembayaran untuk membukakan pintu grup.</div>
+      </details>
+      <details>
+        <summary>Saya belum punya akun payment gateway. Ribet nggak?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Kreator perorangan bisa daftar pakai KTP dan NPWP, dengan verifikasi identitas dan rekening sekali di awal — itu syarat dari gateway-nya, bukan dari kami. Saat pemasangan gelombang pertama, <strong>kami pandu prosesnya sampai beres</strong>, jadi kamu tidak jalan sendiri.</div>
+      </details>
+      <details>
+        <summary>Grup saya sudah jalan dan membernya sudah ada. Bisa dipindah?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Bisa, dan member lama tidak perlu pindah ke mana-mana. Bot dipasang sebagai admin di grup yang sudah ada, member lama tetap di dalam, member baru masuk lewat jalur pembayaran otomatis. Masa akses member lama bisa diatur menyusul, pelan-pelan.</div>
+      </details>
+      <details>
+        <summary>Member lama saya ada yang seumur hidup / harga khusus. Gimana?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Tenang, janji ke member lama tetap dihormati. Akses seumur hidup bisa ditandai sebagai tidak pernah berakhir, dan harga khusus bisa diatur per paket. Ceritakan saja susunan grup kamu saat pemasangan, kami sesuaikan.</div>
+      </details>
+      <details>
+        <summary>Bot-nya jadi admin — dia bisa apa saja di grup saya?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Bot hanya diberi izin yang dia perlukan untuk bekerja: <strong>mengundang member yang sudah bayar dan mengakhiri akses yang sudah habis</strong>. Dia tidak ikut campur isi percakapan, tidak mengubah pengaturan grup, dan izinnya bisa kamu cabut kapan pun dari pengaturan Telegram.</div>
+      </details>
+      <details>
+        <summary>Kalau link masuk diteruskan ke orang lain?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Link-nya <strong>sekali pakai</strong>. Begitu dipakai satu orang, link yang sama tidak bisa dipakai lagi. Jadi member yang membagikan link-nya justru mengorbankan aksesnya sendiri — kebanyakan orang berpikir dua kali.</div>
+      </details>
+      <details>
+        <summary>Member yang expired beneran dikeluarkan otomatis?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Iya, tapi tidak diam-diam. Sebelum berakhir bot mengingatkan dan memberi kesempatan perpanjang. Kalau sampai batasnya belum, aksesnya diakhiri dengan pesan pamit yang sopan. Kalau nanti dia bayar lagi, link baru dikirim dan dia disambut kembali.</div>
+      </details>
+      <details>
+        <summary>Kalau saya berhenti berlangganan, apa yang terjadi?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Bot dilepas dari grup, member dan konten tetap punyamu, dan uang yang sudah masuk tetap di gateway kamu. Tidak ada penalti, tidak ada data yang disandera. Kami lebih suka kamu bertahan karena terbantu, bukan karena terkunci.</div>
+      </details>
+      <details>
+        <summary>Kenapa pemasangannya gratis?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="answer">Kami sedang membuka <strong>gelombang pertama</strong> untuk kreator yang sudah jualan akses grup. Kamu dapat sistemnya terpasang dan didampingi, kami dapat masukan langsung dari pemakai nyata. Biaya langganan baru jalan sesuai skema yang kamu pilih, setelah sistemnya berfungsi dan member kamu memang membayar lewat situ.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAFTAR ================= -->
+<section id="daftar" style="padding-top:0">
+  <div class="wrap daftar-grid">
+    <div>
+      <p class="sec-label">Mulai</p>
+      <h2 style="font-size:clamp(25px,3.6vw,34px);max-width:520px">Mau dipasangkan gratis minggu ini?</h2>
+      <p style="color:var(--muted);font-size:16px;max-width:520px;margin-top:12px">Ceritakan sedikit soal grup kamu, lalu kirim ke kami lewat Telegram. Ini yang terjadi setelahnya — tidak ada kejutan, tidak ada tekanan buat langsung bayar.</p>
+      <div class="timeline">
+        <div><span class="t-num">01</span><p><strong>Kami balas dan kenalan dulu</strong>Cerita soal grup kamu, cara jualanmu sekarang, dan apa yang paling bikin capek. Santai saja, ini bukan sesi jualan.</p></div>
+        <div><span class="t-num">02</span><p><strong>Demo 5 menit, lihat sendiri alurnya</strong>Kamu berperan jadi member: bayar, disambut, masuk. Kalau tidak sreg, berhenti di sini juga tidak apa-apa.</p></div>
+        <div><span class="t-num">03</span><p><strong>Pemasangan bareng, sampai uji transaksi</strong>Kami dampingi pasang bot dan akun gateway atas namamu, lalu uji satu pembayaran sungguhan sebelum dibuka ke member.</p></div>
+        <div><span class="t-num">04</span><p><strong>Baru langganan jalan</strong>Setelah sistemnya berfungsi dan member benar-benar membayar lewat situ. Kuota pendampingan gelombang pertama terbatas, karena tiap pemasangan kami temani satu-satu.</p></div>
+      </div>
+    </div>
+
+    <form class="card" id="lead-form">
+      <h3>Ceritakan grup kamu</h3>
+      <p class="form-sub">Pesan di bawah tersusun sendiri dari isian kamu — tinggal salin dan tempel di Telegram.</p>
+      <div class="field">
+        <label for="f-name">Nama / nama grup</label>
+        <input type="text" id="f-name" placeholder="cth: Kelas Bahasa Arab Ustadz Fulan" autocomplete="name" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-type">Jenis grup</label>
+          <select id="f-type">
+            <option>Kelas / mentoring</option>
+            <option>Komunitas hobi berbayar</option>
+            <option>Persiapan ujian</option>
+            <option>Sinyal / analisis</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-size">Member berbayar sekarang</label>
+          <select id="f-size">
+            <option>Baru mau mulai</option>
+            <option>Di bawah 20 orang</option>
+            <option>20–100 orang</option>
+            <option>100–500 orang</option>
+            <option>Di atas 500 orang</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-price">Harga akses sekarang</label>
+          <select id="f-price">
+            <option>Belum ditentukan</option>
+            <option>Di bawah Rp50rb</option>
+            <option>Rp50rb–100rb</option>
+            <option>Rp100rb–250rb</option>
+            <option>Di atas Rp250rb</option>
+            <option>Sekali bayar / seumur hidup</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-problem">Yang paling bikin capek</label>
+          <select id="f-problem">
+            <option>Nagih &amp; cek transfer manual</option>
+            <option>Link invite bocor</option>
+            <option>Member expired nggak keluar</option>
+            <option>Baru mau mulai jualan akses</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Skema harga yang lebih cocok</label>
+        <div class="radio-row" id="f-plan">
+          <label><input type="radio" name="plan" value="Rp99rb + fee 4%" checked />Rp99rb + fee 4%</label>
+          <label><input type="radio" name="plan" value="Flat Rp149rb" />Flat Rp149rb</label>
+          <label><input type="radio" name="plan" value="Belum tahu, minta dihitungkan" />Belum tahu</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-message">Pesan buat kami</label>
+        <textarea id="f-message" readonly></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="copy-btn">1 · Salin pesan</button>
+        <a class="btn btn-accent" href="https://t.me/nagahitam_10" target="_blank" rel="noopener">2 · Buka Telegram kami</a>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <p class="form-hint">Dua langkah saja: salin pesannya, lalu tempel di chat Telegram kami. Data di form ini tidak dikirim ke mana-mana sebelum kamu sendiri yang menempelnya.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span><strong>GrupMasuk</strong> — grup Telegram berbayar, member bayar langsung disambut masuk.</span>
+    <span>Masih ragu atau mau tanya dulu? <a href="https://t.me/nagahitam_10" target="_blank" rel="noopener">Chat kami di Telegram</a></span>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-ghost" href="#harga">Harga</a>
+  <a class="btn btn-accent" href="#daftar">Dipasangkan gratis</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- demo chat ---------- */
+  var bubbles = document.querySelectorAll("#chat .bubble");
+  var stageBtns = document.querySelectorAll(".stages button");
+  var playTimer = null;
+  function showStage(n){
+    bubbles.forEach(function(el){
+      el.classList.toggle("show", parseInt(el.getAttribute("data-stage"), 10) <= n);
+    });
+    stageBtns.forEach(function(btn){
+      btn.setAttribute("aria-pressed", parseInt(btn.getAttribute("data-goto"), 10) === n);
+    });
+  }
+  function stopPlay(){
+    if (playTimer){ clearInterval(playTimer); playTimer = null; }
+    document.getElementById("demo-play").textContent = "Putar alur";
+  }
+  stageBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ stopPlay(); showStage(parseInt(btn.getAttribute("data-goto"), 10)); });
+  });
+  document.getElementById("demo-play").addEventListener("click", function(){
+    if (playTimer){ stopPlay(); return; }
+    var step = 1;
+    showStage(step);
+    this.textContent = "Berhenti";
+    playTimer = setInterval(function(){
+      step++;
+      if (step > 5){ stopPlay(); return; }
+      showStage(step);
+    }, 1600);
+  });
+  showStage(3);
+
+  /* ---------- calculator (total cost incl. gateway fee) ---------- */
+  function rp(n){ return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  var priceEl = document.getElementById("calc-price");
+  var membersEl = document.getElementById("calc-members");
+  function updateCalc(){
+    var price = parseInt(priceEl.value, 10);
+    var members = parseInt(membersEl.value, 10);
+    var omzet = price * members;
+    var gateway = omzet * 0.007;
+    var flexFee = 99000 + omzet * 0.04;
+    var flatFee = 149000;
+    var flexTotal = flexFee + gateway;
+    var flatTotal = flatFee + gateway;
+    var flexCheaper = flexTotal < flatTotal;
+    var diff = Math.abs(flexTotal - flatTotal);
+    document.getElementById("calc-price-out").textContent = rp(price);
+    document.getElementById("calc-members-out").textContent = members + " orang";
+    document.getElementById("calc-omzet").textContent = rp(omzet);
+    document.getElementById("calc-flex").textContent = rp(flexTotal);
+    document.getElementById("calc-flat").textContent = rp(flatTotal);
+    document.getElementById("detail-flex").textContent =
+      "99rb + fee 4% (" + rp(omzet * 0.04) + ") + gateway ±" + rp(gateway);
+    document.getElementById("detail-flat").textContent =
+      "149rb + gateway ±" + rp(gateway);
+    document.getElementById("line-flex").classList.toggle("cheaper", flexCheaper);
+    document.getElementById("line-flat").classList.toggle("cheaper", !flexCheaper);
+    document.getElementById("save-flex").textContent = flexCheaper ? "lebih hemat " + rp(diff) + "/bulan" : "";
+    document.getElementById("save-flat").textContent = !flexCheaper ? "lebih hemat " + rp(diff) + "/bulan" : "";
+    document.getElementById("calc-net").textContent = rp(omzet - Math.min(flexTotal, flatTotal));
+    document.getElementById("calc-verdict").innerHTML =
+      "Di omzet <strong>" + rp(omzet) + "/bulan</strong>, skema <strong>" +
+      (flexCheaper ? "fleksibel (99rb + 4%)" : "flat (149rb)") + "</strong> lebih hemat. " +
+      "Titik impasnya di omzet sekitar Rp1,25 juta/bulan — di bawah itu fleksibel menang, di atasnya flat. " +
+      "Dan kamu bisa pindah skema kapan pun ukuran grupmu berubah.";
+  }
+  priceEl.addEventListener("input", updateCalc);
+  membersEl.addEventListener("input", updateCalc);
+  updateCalc();
+
+  /* ---------- lead form ---------- */
+  var nameEl = document.getElementById("f-name");
+  var typeEl = document.getElementById("f-type");
+  var sizeEl = document.getElementById("f-size");
+  var priceSelEl = document.getElementById("f-price");
+  var problemEl = document.getElementById("f-problem");
+  var msgEl = document.getElementById("f-message");
+  function updateMessage(){
+    var plan = document.querySelector('input[name="plan"]:checked').value;
+    var name = nameEl.value.trim() || "(nama grup saya)";
+    msgEl.value =
+      "Halo, saya mau dipasangkan GrupMasuk gratis.\n" +
+      "Nama/grup: " + name + "\n" +
+      "Jenis grup: " + typeEl.value + "\n" +
+      "Member berbayar sekarang: " + sizeEl.value + "\n" +
+      "Harga akses sekarang: " + priceSelEl.value + "\n" +
+      "Yang paling bikin capek: " + problemEl.value + "\n" +
+      "Skema yang cocok: " + plan + "\n" +
+      "Mohon info jadwal demo dan langkah pemasangannya. Terima kasih!";
+  }
+  [nameEl, typeEl, sizeEl, priceSelEl, problemEl].forEach(function(el){
+    el.addEventListener("input", updateMessage);
+    el.addEventListener("change", updateMessage);
+  });
+  document.querySelectorAll('input[name="plan"]').forEach(function(el){
+    el.addEventListener("change", updateMessage);
+  });
+  document.getElementById("lead-form").addEventListener("submit", function(e){ e.preventDefault(); });
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    var status = document.getElementById("copy-status");
+    function done(){ status.textContent = "Pesan tersalin — sekarang buka Telegram kami dan tempel di sana."; }
+    function fallback(){
+      msgEl.removeAttribute("readonly"); msgEl.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ status.textContent = "Salin manual dari kotak pesan di atas ya."; }
+      msgEl.setAttribute("readonly", "");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msgEl.value).then(done, fallback);
+    } else { fallback(); }
+  });
+  updateMessage();
+})();
+</script>
+</body>
+</html>
