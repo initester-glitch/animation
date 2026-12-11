@@ -11,16 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --accent:#12b981; --accent-strong:#087a57; --accent-ink:#032117;
-    --accent-soft:#dcf5ea; --deep:#05231b; --deep-2:#072e23; --deep-line:#14503c;
-    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eceff3;
-    --ink:#131a26; --muted:#525d6e; --line:#d9dfe8;
-    --good:#0f7350; --bad:#a93428;
+    --accent:#2f9d72; --accent-strong:#12684b; --accent-ink:#07271b;
+    --accent-soft:#e4efe2; --deep:#14362a; --deep-2:#1a4233; --deep-line:#2b5746;
+    --bg:#f6f1e7; --surface:#fffdf8; --surface-2:#efe8d8;
+    --ink:#24211b; --muted:#5f594d; --line:#ddd3bf;
+    --good:#12684b; --bad:#a34a38;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#0c0f14; --surface:#12161e; --surface-2:#1a2029; --ink:#edf1f7; --muted:#a7b2c4; --line:#262f3d;
-      --accent-soft:#0c2b20; --accent-strong:#2fce9c; --good:#3ecf9b; --bad:#f08a7d; }
+    :root{ --bg:#16140f; --surface:#201d16; --surface-2:#2a261d; --ink:#f1ebdd; --muted:#b6ad9a; --line:#3a3528;
+      --accent-soft:#1c3a2d; --accent-strong:#5fc49b; --good:#5fc49b; --bad:#e09a86; }
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
@@ -34,72 +34,71 @@
   button{font:inherit; cursor:pointer}
   :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:4px}
   .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
-  section{padding:72px 0}
+  section{padding:56px 0}
+  @media(min-width:860px){ section{padding:84px 0} }
   .section-head{margin-bottom:36px; display:grid; gap:12px}
   @media(min-width:860px){
     .section-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:end; gap:48px}
     .section-head p{padding-bottom:4px}
   }
-  .section-head h2{font-size:clamp(25px,3.6vw,34px); max-width:620px}
+  .section-head h2{font-size:clamp(26px,3.6vw,36px); max-width:620px}
   .section-head p{color:var(--muted); font-size:16px; max-width:520px}
-  .sec-label{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-strong); margin-bottom:14px}
+  .sec-label{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:14px}
 
   /* ---------- header ---------- */
   header{position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line)}
   .header-in{display:flex; align-items:center; gap:10px 14px; padding:10px 0; flex-wrap:wrap}
   .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em}
-  .brand .mark{width:34px; height:34px; border-radius:8px; background:var(--deep); color:var(--accent);
-    display:grid; place-items:center; flex:none; transition:background .25s,color .25s}
+  .brand .mark{width:34px; height:34px; border-radius:6px; background:var(--deep); color:#f7f2e6;
+    display:grid; place-items:center; flex:none}
   .brand .mark svg{width:19px; height:19px}
   nav.main-nav{display:none; gap:4px; margin-left:14px}
   nav.main-nav a{text-decoration:none; font-weight:600; font-size:14.5px; color:var(--muted);
-    padding:9px 11px; border-radius:8px}
+    padding:9px 11px; border-radius:6px}
   nav.main-nav a:hover{color:var(--ink); background:var(--surface-2)}
   @media(min-width:1020px){ nav.main-nav{display:flex} }
   .header-right{margin-left:auto; display:flex; align-items:center; gap:12px}
-  .header-cta{display:none}
-  @media(min-width:860px){ .header-cta{display:inline-flex} }
+  header .header-cta{display:none}
+  @media(min-width:860px){ header .header-cta{display:inline-flex} }
 
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px;
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:7px;
     font-weight:700; font-size:15.5px; padding:13px 22px; min-height:50px; text-decoration:none;
     border:1px solid transparent; transition:filter .15s,border-color .15s}
   .btn-accent{background:var(--accent); color:var(--accent-ink)}
   .btn-accent:hover{filter:brightness(1.07)}
   .btn-ghost{background:transparent; color:inherit; border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--muted)}
-  .btn-on-deep{background:transparent; color:#fff; border-color:var(--deep-line)}
-  .btn-on-deep:hover{border-color:#8fa3c4}
+  .btn-on-deep{background:transparent; color:#fdfaf0; border-color:var(--deep-line)}
+  .btn-on-deep:hover{border-color:#cfc8b4}
 
   /* ---------- hero ---------- */
-  .hero{background-color:var(--deep); color:#f2f5fa; transition:background-color .3s}
-  .hero{
-    background-image:repeating-linear-gradient(115deg, rgba(18,185,129,.07) 0 2px, transparent 2px 26px)}
+  .hero{background-color:var(--deep); color:#f7f2e6; transition:background-color .3s}
   .hero .wrap{display:grid; gap:44px; padding-top:52px; padding-bottom:60px}
   @media(min-width:960px){ .hero .wrap{grid-template-columns:1.02fr .98fr; align-items:center; padding-top:76px; padding-bottom:84px} }
-  .hero-eyebrow{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#c3cede}
+  .hero-eyebrow{display:flex; align-items:center; gap:10px; font-size:13.5px; font-weight:700; color:#cfc8b4}
   .hero-eyebrow .tick{width:22px; height:3px; background:var(--accent); border-radius:2px; flex:none}
-  .hero h1{font-size:clamp(33px,5.6vw,52px); margin:18px 0; max-width:600px}
+  .hero h1{font-size:clamp(34px,5.6vw,54px); margin:18px 0; max-width:600px}
   .hero h1 .hl{color:var(--accent)}
-  .hero .sub{font-size:17px; color:#bcc8da; max-width:530px; line-height:1.65}
-  .hero .sub strong{color:#fff; font-weight:700}
+  .hero .sub{font-size:17px; color:#c9c2ae; max-width:530px; line-height:1.65}
+  .hero .sub strong{color:#fdfaf0; font-weight:700}
   .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 16px}
-  .hero-terms{font-size:13.5px; color:#93a3bd; line-height:1.6; max-width:500px}
-  .hero-terms strong{color:#d7e0ee}
-  .hero-note{display:flex; gap:10px; align-items:flex-start; color:#aebbd2; font-size:14.5px;
+  .hero-terms{font-size:13.5px; color:#b0a892; line-height:1.6; max-width:500px}
+  .hero-terms strong{color:#e6dfcd}
+  .hero-note{display:flex; gap:10px; align-items:flex-start; color:#bfb8a4; font-size:14.5px;
     max-width:510px; line-height:1.6; margin-top:22px; padding-top:20px; border-top:1px solid var(--deep-line)}
   .hero-note svg{flex:none; margin-top:2px; color:var(--accent)}
-  .hero-note strong{color:#fff}
+  .hero-note strong{color:#fdfaf0}
 
   /* ---------- demo chat ---------- */
-  .demo{background:var(--surface); color:var(--ink); border-radius:14px; padding:18px; border:1px solid var(--line)}
+  .demo{background:var(--surface); color:var(--ink); border-radius:10px; padding:18px; border:1px solid var(--line)}
   .demo-head{display:flex; align-items:center; gap:11px; padding-bottom:14px; border-bottom:1px solid var(--line)}
-  .demo-avatar{width:38px; height:38px; border-radius:50%; background:var(--deep); color:var(--accent);
+  .demo-avatar{width:38px; height:38px; border-radius:50%; background:var(--deep); color:#f7f2e6;
     display:grid; place-items:center; flex:none}
   .demo-avatar svg{width:20px; height:20px}
   .demo-head .who{font-weight:700; font-size:15.5px}
   .demo-head .status{font-size:12.5px; color:var(--good); font-weight:600}
   .demo-head .play{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--ink);
-    border-radius:8px; font-weight:700; font-size:13.5px; padding:9px 14px; min-height:40px}
+    border-radius:6px; font-weight:700; font-size:13.5px; padding:9px 14px; min-height:40px}
   .demo-head .play:hover{border-color:var(--muted)}
   .chat{display:flex; flex-direction:column; gap:10px; padding:16px 2px 6px; min-height:372px}
   .bubble{max-width:88%; padding:11px 14px; border-radius:12px; font-size:14.5px; opacity:0;
@@ -110,19 +109,19 @@
   .bubble .tag{display:flex; justify-content:space-between; gap:16px; font-family:var(--mono);
     font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); margin-bottom:5px}
   .bubble .invite{display:inline-block; margin-top:8px; font-family:var(--mono); font-weight:600;
-    color:var(--accent-strong); background:var(--surface); border:1px dashed var(--accent);
-    border-radius:8px; padding:7px 12px; font-size:13.5px}
+    color:var(--accent-strong); background:var(--surface); border:1px dashed var(--accent-strong);
+    border-radius:6px; padding:7px 12px; font-size:13.5px}
   .qr{display:flex; align-items:center; gap:14px; margin-top:10px; background:var(--surface);
-    border:1px solid var(--line); border-radius:10px; padding:12px}
+    border:1px solid var(--line); border-radius:8px; padding:12px}
   .qr svg{width:70px; height:70px; flex:none; color:var(--ink)}
   .qr .qr-amt{font-weight:800; font-size:18px; letter-spacing:-.01em}
   .qr .qr-sub{font-size:12.5px; color:var(--muted)}
   .paid-badge{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; color:var(--good)}
   .stages{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px}
-  .stages button{flex:1 1 auto; border:1px solid var(--line); background:transparent; color:var(--muted);
-    border-radius:8px; font-size:12.5px; font-weight:600; padding:9px 8px; min-height:40px; white-space:nowrap}
+  .stages button{flex:1 1 28%; border:1px solid var(--line); background:transparent; color:var(--muted);
+    border-radius:6px; font-size:12.5px; font-weight:600; padding:9px 8px; min-height:40px; white-space:nowrap}
   .stages button:hover{color:var(--ink)}
-  .stages button[aria-pressed="true"]{background:var(--deep); color:#fff; border-color:var(--deep)}
+  .stages button[aria-pressed="true"]{background:var(--deep); color:#fdfaf0; border-color:var(--deep)}
   .demo-caption{font-size:12.5px; color:var(--muted); margin-top:12px}
 
   /* ---------- story strip ---------- */
@@ -135,7 +134,7 @@
   .story .then{color:var(--muted); font-size:15px; margin-top:6px}
 
   /* ---------- comparison ledger ---------- */
-  .ledger{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
+  .ledger{border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface)}
   .ledger-row{display:grid}
   .ledger-row + .ledger-row{border-top:1px solid var(--line)}
   @media(min-width:860px){ .ledger-row{grid-template-columns:170px 1fr 1fr} }
@@ -144,14 +143,14 @@
   .ledger-row .cell{padding:10px 22px 20px; font-size:15px; color:var(--muted); line-height:1.6}
   @media(min-width:860px){ .ledger-row .cell{padding:22px} }
   .ledger-row .cell strong{color:var(--ink)}
-  .ledger-row .cell.auto{background:var(--deep); color:#aebbd2; transition:background .3s}
-  .ledger-row .cell.auto strong{color:#fff}
+  .ledger-row .cell.auto{background:var(--accent-soft); color:var(--muted)}
+  .ledger-row .cell.auto strong{color:var(--ink)}
   .cell .cell-label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.04em;
     text-transform:uppercase; margin-bottom:6px; color:var(--bad)}
-  .cell.auto .cell-label{color:var(--accent)}
+  .cell.auto .cell-label{color:var(--accent-strong)}
   @media(min-width:860px){
     .ledger-head .cell{padding-top:16px; padding-bottom:16px; font-weight:800; font-size:15px; color:var(--ink)}
-    .ledger-head .cell.auto{color:#fff}
+    .ledger-head .cell.auto{color:var(--ink)}
     .cell .cell-label{display:none}
   }
   .ledger-head{display:none}
@@ -170,55 +169,55 @@
   .step p{font-size:14.5px; color:var(--muted); line-height:1.65}
 
   /* ---------- money flow ---------- */
-  .money{background:var(--deep); color:#eef2f9; transition:background .3s}
-  .money .section-head p{color:#aebbd2}
-  .money .sec-label{color:var(--accent)}
+  .money{background:var(--deep); color:#f4efe2; transition:background .3s}
+  .money .section-head p{color:#bfb8a4}
+  .money .sec-label{color:#bfb8a4}
   .flow{display:grid; gap:14px; align-items:stretch}
   @media(min-width:860px){ .flow{grid-template-columns:1fr auto 1fr auto 1fr; align-items:center} }
-  .flow .node{border:1px solid var(--deep-line); border-radius:12px; padding:24px}
+  .flow .node{border:1px solid var(--deep-line); border-radius:8px; padding:24px}
   .flow .node .ic{color:var(--accent); margin-bottom:14px}
-  .flow .node h3{font-size:16.5px; margin-bottom:6px; color:#fff}
-  .flow .node p{font-size:14px; color:#aebbd2; line-height:1.6}
-  .flow .arrow{justify-self:center; color:#54678a; transform:rotate(90deg)}
+  .flow .node h3{font-size:16.5px; margin-bottom:6px; color:#fdfaf0}
+  .flow .node p{font-size:14px; color:#bfb8a4; line-height:1.6}
+  .flow .arrow{justify-self:center; color:#8a8271; transform:rotate(90deg)}
   @media(min-width:860px){ .flow .arrow{transform:none} }
   .money-points{display:grid; gap:22px; margin-top:36px; padding-top:28px; border-top:1px solid var(--deep-line)}
   @media(min-width:860px){ .money-points{grid-template-columns:repeat(3,1fr)} }
-  .money-points div{font-size:14.5px; color:#aebbd2; line-height:1.65}
-  .money-points strong{color:#fff; display:block; margin-bottom:5px; font-size:15px}
+  .money-points div{font-size:14.5px; color:#bfb8a4; line-height:1.65}
+  .money-points strong{color:#fdfaf0; display:block; margin-bottom:5px; font-size:15px}
 
   /* ---------- features ---------- */
   .features{display:grid; border-top:1px solid var(--line)}
   @media(min-width:860px){ .features{grid-template-columns:1fr 1fr; column-gap:56px} }
   .feature{display:flex; gap:16px; padding:24px 0; border-bottom:1px solid var(--line)}
   @media(min-width:860px){ .features .wide{grid-column:span 2} .features .wide p{max-width:760px} }
-  .feature .ic{flex:none; color:var(--accent-strong); margin-top:2px}
+  .feature .ic{flex:none; color:var(--muted); margin-top:2px}
   .feature h3{font-size:16.5px; margin-bottom:6px}
   .feature p{font-size:14.5px; color:var(--muted); line-height:1.65}
 
   /* ---------- pricing ---------- */
   .price-grid{display:grid; gap:16px; align-items:stretch}
   @media(min-width:860px){ .price-grid{grid-template-columns:1fr 1fr} }
-  .price{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:30px;
+  .price{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:30px;
     display:flex; flex-direction:column}
-  .price.featured{background:var(--deep); border-color:var(--deep); color:#e8edf6; transition:background .3s}
+  .price.featured{background:var(--deep); border-color:var(--deep); color:#ece5d3; transition:background .3s}
   .price .plan{font-weight:700; font-size:14px; color:var(--muted)}
-  .price.featured .plan{color:#aebbd2}
+  .price.featured .plan{color:#bfb8a4}
   .price .plan .for{display:block; font-weight:600; font-size:13.5px; margin-top:3px}
   .price .amount{font-size:44px; font-weight:800; letter-spacing:-.03em; margin:14px 0 2px}
   .price .amount small{font-size:15px; font-weight:600; color:var(--muted); letter-spacing:0}
-  .price.featured .amount{color:#fff}
-  .price.featured .amount small{color:#aebbd2}
+  .price.featured .amount{color:#fdfaf0}
+  .price.featured .amount small{color:#bfb8a4}
   .price .fee{font-weight:700; color:var(--accent-strong); margin-bottom:22px; font-size:15px}
   .price.featured .fee{color:var(--accent)}
   .price ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px}
   .price li{display:flex; gap:10px; font-size:15px; color:var(--muted)}
-  .price.featured li{color:#c3cede}
+  .price.featured li{color:#cfc8b4}
   .price li svg{flex:none; margin-top:3px; color:var(--good)}
   .price.featured li svg{color:var(--accent)}
   .price-note{margin-top:18px; font-size:14px; color:var(--muted); line-height:1.65; max-width:780px}
   .price-note strong{color:var(--ink)}
 
-  .calc{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:30px}
+  .calc{margin-top:40px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:30px}
   .calc h3{font-size:20px; margin-bottom:6px}
   .calc .calc-sub{color:var(--muted); font-size:14.5px; margin-bottom:26px}
   .calc-grid{display:grid; gap:30px}
@@ -245,7 +244,7 @@
   @media(min-width:860px){ .exit-grid{grid-template-columns:repeat(3,1fr)} }
   .exit-item h3{font-size:16.5px; margin-bottom:7px}
   .exit-item p{font-size:14.5px; color:var(--muted); line-height:1.65}
-  .exit-item .ic{color:var(--accent-strong); margin-bottom:13px}
+  .exit-item .ic{color:var(--muted); margin-bottom:13px}
 
   /* ---------- FAQ ---------- */
   .faq{max-width:800px; border-top:1px solid var(--line)}
@@ -266,7 +265,7 @@
   .timeline .t-num{font-family:var(--mono); font-weight:600; font-size:13px; color:var(--accent-strong); padding-top:2px}
   .timeline p{color:var(--muted); font-size:14.5px; line-height:1.6}
   .timeline strong{color:var(--ink); display:block; font-size:15.5px; margin-bottom:2px}
-  form.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px}
+  form.card{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:28px}
   form.card h3{font-size:20px; margin-bottom:4px}
   form .form-sub{color:var(--muted); font-size:14px; margin-bottom:22px}
   .field{margin-bottom:16px}
@@ -274,13 +273,13 @@
   .field-row{display:grid; gap:16px}
   @media(min-width:560px){ .field-row{grid-template-columns:1fr 1fr} }
   .field input[type="text"], .field select, .field textarea{width:100%; font:inherit; font-size:15px;
-    color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px;
+    color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:7px;
     padding:12px 14px; min-height:48px}
   .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
   .field textarea{min-height:150px; resize:vertical; font-size:14px; line-height:1.6}
   .radio-row{display:flex; flex-wrap:wrap; gap:8px}
   .radio-row label{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line);
-    border-radius:9px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer; min-height:44px; margin:0}
+    border-radius:7px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer; min-height:44px; margin:0}
   .radio-row input{accent-color:var(--accent-strong); width:17px; height:17px; margin:0}
   .radio-row label:has(input:checked){border-color:var(--accent-strong); background:var(--accent-soft)}
   .form-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
@@ -330,14 +329,14 @@
 <div class="hero" id="atas">
   <div class="wrap">
     <div>
-      <p class="hero-eyebrow"><span class="tick"></span>Buat kreator yang jualan akses grup Telegram</p>
+      <p class="hero-eyebrow"><span class="tick"></span>Buat kreator yang jual akses grup Telegram</p>
       <h1>Member bayar, <span class="hl">langsung disambut masuk.</span></h1>
-      <p class="sub">Tidak ada lagi calon member yang menunggu berjam-jam di pintu cuma karena kamu lagi sibuk atau tidur. Dia bayar lewat QRIS atau e-wallet, bot menyambutnya dengan <strong>link masuk khusus buat dia</strong>, dan mengingatkan dengan sopan saat masa aksesnya mau habis. Kamu bisa fokus berkarya.</p>
+      <p class="sub">Nggak ada lagi calon member yang nunggu berjam-jam di pintu cuma karena kamu lagi sibuk atau tidur. Dia bayar lewat QRIS atau e-wallet, bot menyambutnya dengan <strong>link masuk khusus buat dia</strong>, terus ngingetin dengan sopan pas masa aksesnya mau habis. Kamu bisa fokus berkarya.</p>
       <div class="hero-ctas">
         <a class="btn btn-accent" href="#daftar">Mau dipasangkan gratis</a>
         <a class="btn btn-on-deep" href="#harga">Lihat harga dulu</a>
       </div>
-      <p class="hero-terms"><strong>Gratis dipasang dan didampingi</strong> untuk gelombang pertama. Tanpa kontrak, tanpa kartu kredit — langganan baru jalan setelah sistemnya berfungsi dan member kamu benar-benar bayar lewat situ.</p>
+      <p class="hero-terms"><strong>Pemasangan dan pendampingan gratis</strong> buat gelombang pertama. Nggak ada kontrak, nggak perlu kartu kredit. Langganan baru jalan setelah sistemnya jalan beneran dan member kamu bayar lewat situ.</p>
       <p class="hero-note">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4.5"/></svg>
         <span>Uang member masuk <strong>langsung ke akun payment gateway atas nama kamu</strong>. Kami tidak menampung dana kamu, sepeser pun.</span>
@@ -409,7 +408,7 @@
       <div class="ledger-row">
         <div class="aspect">Member baru bayar</div>
         <div class="cell"><span class="cell-label">Manual</span>Dia kirim bukti transfer, kamu <strong>cek mutasi satu-satu</strong> dulu sebelum berani kasih link. Kalau kamu lagi sibuk, dia menunggu.</div>
-        <div class="cell auto"><span class="cell-label">Otomatis</span>Pembayaran terverifikasi sendiri, <strong>akses langsung terbuka</strong> — termasuk jam 2 pagi saat kamu tidur.</div>
+        <div class="cell auto"><span class="cell-label">Otomatis</span>Pembayarannya tercek sendiri, <strong>akses langsung terbuka</strong> — termasuk jam 2 pagi saat kamu tidur.</div>
       </div>
       <div class="ledger-row">
         <div class="aspect">Link masuk grup</div>
@@ -496,7 +495,7 @@
     <div class="features">
       <div class="feature wide">
         <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 17v4h-4"/></svg></div>
-        <div><h3>Pembayaran QRIS &amp; e-wallet, terverifikasi otomatis</h3><p>Member bayar dari DANA, OVO, GoPay, m-banking — apa pun yang bisa scan QRIS. Tidak ada lagi “kak, ini bukti transfernya” yang harus kamu cocokkan dengan mutasi. Begitu pembayaran masuk, member disambut dan pintu terbuka dalam hitungan detik.</p></div>
+        <div><h3>Pembayaran QRIS &amp; e-wallet, langsung tercek sendiri</h3><p>Member bayar dari DANA, OVO, GoPay, m-banking — apa pun yang bisa scan QRIS. Nggak ada lagi “kak, ini bukti transfernya” yang harus kamu cocokkan dengan mutasi. Begitu pembayaran masuk, member disambut dan pintu terbuka dalam hitungan detik.</p></div>
       </div>
       <div class="feature">
         <div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
@@ -526,7 +525,7 @@
         <p class="sec-label">Harga</p>
         <h2>Harga yang masuk akal buat kreator yang lagi tumbuh</h2>
       </div>
-      <p>Dua skema untuk gelombang pertama, dua-duanya termasuk pemasangan dan pendampingan gratis. Belum yakin yang mana? Kalkulator di bawah yang memutuskan, bukan kami.</p>
+      <p>Dua skema untuk gelombang pertama, dua-duanya termasuk pemasangan dan pendampingan gratis. Belum yakin yang mana? Biar kalkulator di bawah yang jawab, bukan kami.</p>
     </div>
     <div class="price-grid">
       <div class="price featured">
@@ -749,7 +748,7 @@
 
 <footer>
   <div class="wrap footer-in">
-    <span><strong>GrupMasuk</strong> — grup Telegram berbayar, member bayar langsung disambut masuk.</span>
+    <span><strong>GrupMasuk</strong> — member bayar, langsung disambut masuk. Rp99rb + 4% atau flat Rp149rb/bulan.</span>
     <span>Masih ragu atau mau tanya dulu? <a href="https://t.me/nagahitam_10" target="_blank" rel="noopener">Chat kami di Telegram</a></span>
   </div>
 </footer>
