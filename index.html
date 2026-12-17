@@ -491,6 +491,23 @@ footer{font-family:var(--mono); font-size:12.5px}
 .rv.in{opacity:1; transform:none; transition:opacity .7s var(--ease),transform .7s var(--ease); transition-delay:var(--d,0ms)}
 @media (prefers-reduced-motion: reduce){ .rv{opacity:1; transform:none} }
 @media print{ .rv{opacity:1!important; transform:none!important} }
+
+/* video demo */
+.demo-video{padding-bottom:8px}
+.demo-video .wrap{display:grid; gap:28px; justify-items:center; text-align:center}
+.demo-video .section-head{margin-bottom:0; justify-items:center}
+.demo-video .section-head p{margin:0 auto}
+.video-frame{width:min(400px,100%); aspect-ratio:9/16; border-radius:28px; overflow:hidden;
+  background:var(--deep); border:1px solid var(--line); box-shadow:var(--shadow-lift); position:relative}
+.video-frame video{width:100%; height:100%; display:block; object-fit:cover; background:#000}
+.video-play{position:absolute; inset:0; width:100%; border:0; cursor:pointer; color:#f7f2e6;
+  background:linear-gradient(180deg,rgba(20,54,42,.25),rgba(20,54,42,.82));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  font-family:inherit; font-weight:700; font-size:16px}
+.video-play .play-circle{width:76px; height:76px; border-radius:50%; background:var(--accent);
+  display:grid; place-items:center; box-shadow:0 14px 32px -10px rgba(47,157,114,.65)}
+.video-play small{font-family:var(--mono); font-weight:500; font-size:12.5px; color:#c3d2c6}
+.video-play[disabled]{cursor:wait; opacity:.85}
 </style>
 </head>
 <body>
@@ -567,6 +584,27 @@ footer{font-family:var(--mono); font-size:12.5px}
     </div>
   </div>
 </div>
+
+<!-- ================= VIDEO DEMO ================= -->
+<section class="demo-video" id="video">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="sec-label" data-idx="00">Video demo</p>
+        <h2>Lihat cara kerjanya</h2>
+      </div>
+      <p>Dari calon member chat jam 23.47 sampai dia masuk grup, tanpa kamu online. Video 58 detik, diputar saat kamu klik.</p>
+    </div>
+    <div class="video-frame">
+      <button type="button" class="video-play" id="videoPlay" aria-label="Putar video demo GrupMasuk">
+        <span class="play-circle" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#07271b"><path d="M8 5v14l11-7z"/></svg></span>
+        Putar video demo
+        <small>58 detik</small>
+      </button>
+    </div>
+    <a class="btn btn-accent" href="https://t.me/grupmasukid" target="_blank" rel="noopener">Chat GrupMasuk</a>
+  </div>
+</section>
 
 <!-- ================= CERITA ================= -->
 <div class="story">
@@ -1098,6 +1136,38 @@ footer{font-family:var(--mono); font-size:12.5px}
   }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
   targets.forEach(function(el){ io.observe(el); });
   setTimeout(function(){ targets.forEach(function(el){ el.classList.add("in"); }); }, 8000);
+})();
+
+/* video demo: file dimuat hanya setelah klik, tanpa autoplay */
+(function(){
+  var btn = document.getElementById("videoPlay");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    btn.disabled = true;
+    btn.lastChild.textContent = "Memuat video…";
+    var parts = [];
+    for (var p = 0; p < 12; p++)
+      parts.push(fetch("grupmasuk-demo-" + (p < 10 ? "0" : "") + p + ".b64").then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }));
+    Promise.all(parts).then(function(chunks){
+      var b64 = chunks.join("");
+      var bin = atob(b64.replace(/\s/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var video = document.createElement("video");
+      video.src = URL.createObjectURL(new Blob([bytes], {type:"video/mp4"}));
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      btn.replaceWith(video);
+      video.play();
+    }).catch(function(){
+      btn.disabled = false;
+      btn.lastChild.textContent = "Gagal memuat, klik untuk coba lagi";
+    });
+  });
 })();
 </script>
 </body>
