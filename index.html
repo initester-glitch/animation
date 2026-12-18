@@ -65,6 +65,24 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .note{border-left:3px solid var(--gold);padding:6px 0 6px 20px;color:var(--muted);max-width:42em;margin-top:36px}
 @media(max-width:420px){.logo{font-size:19px}nav .btn{padding:10px 14px;font-size:14px;white-space:nowrap}}
 @media(max-width:820px){.steps,.fit{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}.compare{font-size:15px}.compare th,.compare td{padding:14px 8px}}
+.calc{margin-top:56px;border-top:1px solid #28503f;padding-top:44px}
+.calc h3{font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;max-width:18em}
+.calc .calc-sub{color:#c9d8cf;font-size:17px;max-width:40em;margin:0}
+.calc-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;margin-top:36px;align-items:start}
+.slider-row{margin-bottom:30px}
+.slider-row label{display:flex;justify-content:space-between;gap:16px;font-weight:600;margin-bottom:12px}
+.slider-row output{font-family:"DM Mono",monospace;font-weight:400;color:#7fc7a8;white-space:nowrap}
+.slider-row input[type=range]{width:100%;accent-color:#2e9e72;height:32px;margin:0;cursor:pointer}
+.calc-verdict{color:#c9d8cf;margin:6px 0 0;max-width:34em}
+.calc-verdict strong{color:#fff}
+.calc-out{border-top:1px solid #28503f}
+.calc-line{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid #28503f;align-items:baseline}
+.calc-line .detail{display:block;color:#9db8aa;font-size:14px;margin-top:3px}
+.calc-line .save{display:block;color:#7fc7a8;font-size:14px;margin-top:3px}
+.calc-line .val{font-family:"DM Mono",monospace;font-size:19px;white-space:nowrap}
+.calc-line.cheaper .val{color:#7fc7a8}
+.calc-note{color:#9db8aa;font-size:14px;max-width:46em;margin-top:22px}
+@media(max-width:820px){.calc-grid{grid-template-columns:1fr;gap:8px}.calc-line .val{font-size:17px}}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -164,6 +182,30 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="plans">
 <div class="plan"><p>Pakai persentase</p><div class="amt">Rp99.000<span style="font-size:18px">/bulan + 4%</span></div><p>Biaya tetapnya lebih ringan. Persentasenya mengikuti transaksi yang benar-benar masuk.</p></div>
 <div class="plan"><p>Flat</p><div class="amt">Rp149.000<span style="font-size:18px">/bulan</span></div><p>Satu angka tetap tiap bulan, tanpa persentase. Enak buat yang transaksinya sudah ramai.</p></div>
+</div>
+<div class="calc" id="kalkulator">
+<h3>Hitung yang paling hemat buat grup kamu</h3>
+<p class="calc-sub">Geser sesuai harga akses dan jumlah member yang membayar tiap bulan. Ini contoh hitungan, bukan janji hasil.</p>
+<div class="calc-grid">
+<div>
+<div class="slider-row">
+<label for="calc-price">Harga akses per member <output id="calc-price-out">Rp100.000</output></label>
+<input type="range" id="calc-price" min="25000" max="500000" step="5000" value="100000">
+</div>
+<div class="slider-row">
+<label for="calc-members">Member membayar per bulan <output id="calc-members-out">10 orang</output></label>
+<input type="range" id="calc-members" min="5" max="500" step="5" value="10">
+</div>
+<p class="calc-verdict" id="calc-verdict" aria-live="polite"></p>
+</div>
+<div class="calc-out">
+<div class="calc-line"><span>Omzet akses per bulan</span><span class="val" id="calc-omzet">Rp1.000.000</span></div>
+<div class="calc-line" id="line-flex"><span>Skema fleksibel<span class="detail" id="detail-flex"></span><span class="save" id="save-flex"></span></span><span class="val" id="calc-flex">—</span></div>
+<div class="calc-line" id="line-flat"><span>Skema flat<span class="detail" id="detail-flat"></span><span class="save" id="save-flat"></span></span><span class="val" id="calc-flat">—</span></div>
+<div class="calc-line"><span>Kamu terima bersih (skema termurah)<span class="detail">setelah biaya kami + fee gateway ±0,7%</span></span><span class="val" id="calc-net">—</span></div>
+</div>
+</div>
+<p class="calc-note">Asumsi hitungan: semua member membayar harga akses yang sama dalam satu bulan. Fee QRIS Midtrans sekitar 0,7% dipotong gateway dari transaksi kamu, bukan potongan kami, dan berlaku di skema mana pun. Angka bersih di atas adalah contoh dari asumsi itu, hasil nyatamu mengikuti transaksi yang benar-benar masuk.</p>
 </div></div></section>
 
 <section class="faq"><div class="wrap">
@@ -183,4 +225,45 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 </main>
 <footer><div class="wrap">GrupMasuk · Member berbayar, langsung disambut masuk.</div></footer>
+<script>
+(function(){
+  "use strict";
+  function rp(n){ return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  var priceEl = document.getElementById("calc-price");
+  var membersEl = document.getElementById("calc-members");
+  function updateCalc(){
+    var price = parseInt(priceEl.value, 10);
+    var members = parseInt(membersEl.value, 10);
+    var omzet = price * members;
+    var gateway = omzet * 0.007;
+    var flexFee = 99000 + omzet * 0.04;
+    var flatFee = 149000;
+    var flexTotal = flexFee + gateway;
+    var flatTotal = flatFee + gateway;
+    var flexCheaper = flexTotal < flatTotal;
+    var diff = Math.abs(flexTotal - flatTotal);
+    document.getElementById("calc-price-out").textContent = rp(price);
+    document.getElementById("calc-members-out").textContent = members + " orang";
+    document.getElementById("calc-omzet").textContent = rp(omzet);
+    document.getElementById("calc-flex").textContent = rp(flexTotal);
+    document.getElementById("calc-flat").textContent = rp(flatTotal);
+    document.getElementById("detail-flex").textContent =
+      "99rb + fee 4% (" + rp(omzet * 0.04) + ") + gateway ±" + rp(gateway);
+    document.getElementById("detail-flat").textContent =
+      "149rb + gateway ±" + rp(gateway);
+    document.getElementById("line-flex").classList.toggle("cheaper", flexCheaper);
+    document.getElementById("line-flat").classList.toggle("cheaper", !flexCheaper);
+    document.getElementById("save-flex").textContent = flexCheaper ? "lebih hemat " + rp(diff) + "/bulan" : "";
+    document.getElementById("save-flat").textContent = !flexCheaper ? "lebih hemat " + rp(diff) + "/bulan" : "";
+    document.getElementById("calc-net").textContent = rp(omzet - Math.min(flexTotal, flatTotal));
+    document.getElementById("calc-verdict").innerHTML =
+      "Di omzet <strong>" + rp(omzet) + "/bulan</strong>, skema <strong>" +
+      (flexCheaper ? "fleksibel (99rb + 4%)" : "flat (149rb)") + "</strong> lebih hemat. " +
+      "Titik impasnya di omzet sekitar Rp1,25 juta/bulan — di bawah itu fleksibel menang, di atasnya flat.";
+  }
+  priceEl.addEventListener("input", updateCalc);
+  membersEl.addEventListener("input", updateCalc);
+  updateCalc();
+})();
+</script>
 </body></html>
